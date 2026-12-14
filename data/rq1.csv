@@ -1,0 +1,6 @@
+protocol,implementation,campaigns,hours,reported_observations,reported_status
+Modbus,PyModbus,1,5,8,Unpatched
+MQTT,HMQ,1,5,1,Fixed
+MQTT,Moquette,1,5,3,Pending
+MQTT,Mosquitto,1,5,0,
+DAAP,OwnTone,1,5,0,

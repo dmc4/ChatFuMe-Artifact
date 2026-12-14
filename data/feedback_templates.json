@@ -1,0 +1,42 @@
+{
+  "summarize_result": [
+    {
+      "role": "system",
+      "content": "You are an auto-prompting tool"
+    },
+    {
+      "role": "developer",
+      "content": "@@RESULT_ANALYSIS@@above information is results of a @@PROTOCOL@@ fuzzer.\n        In one or two sentences, interpret what these codes represent in @@PROTOCOL@@. Then, suggest improvements or future enhancements for the fuzzer, specifically in terms of adding or removing states from the search space.\n"
+    }
+  ],
+  "model_decision": [
+    {
+      "role": "system",
+      "content": "You are an auto-prompting tool"
+    },
+    {
+      "role": "developer",
+      "content": "@@RESULT_SUMMARY@@\n above is the summary of results of a @@PROTOCOL@@implementation fuzzer. with states: @@SELECT_STATES@@\n do you think i should add more states in the search space? \ngive your result in json format. it should ONLY have two fields:\n`\"decision\"`: ADD or DELETE answer for should i add more states in search space or delete one state in the search space?\n`\"reason\"`: A concise explanation of why should i add more states\n"
+    }
+  ],
+  "add_new_state": [
+    {
+      "role": "system",
+      "content": "You are an auto-prompting tool"
+    },
+    {
+      "role": "developer",
+      "content": "@@RESULT_SUMMARY@@\nabover is the summary of the @@PROTOCOL@@ fuzzer results.\nSelected states:@@SELECT_STATES@@\nTo expand the search space, you need to select one additional state from the following candidates:\nAvailable (not yet selected) states: @@NOT_SELECTED@@\nTask:\nChoose one state from the available list to add, and provide your answer in JSON format with exactly two fields:\n\"state\": the state you recommend adding\n\"reason\": a concise explanation (1–2 sentences) of why adding this state would meaningfully expand the search space.\nOnly return the JSON object. No additional text.\n"
+    }
+  ],
+  "delete_a_state": [
+    {
+      "role": "system",
+      "content": "You are an auto-prompting tool"
+    },
+    {
+      "role": "developer",
+      "content": "@@RESULT_SUMMARY@@\nabover is the summary of the @@PROTOCOL@@ fuzzer results.\nSelected states:@@SELECT_STATES@@\nTo reduce the search space, you need to select one state from the following candidates:\nAvailable states to delete: @@SELECT_STATES@@\nTask:\nChoose one state from the available list for deletion, and provide your answer in JSON format with exactly two fields:\n\"state\": the state you recommend for deletion\n\"reason\": a concise explanation (1–2 sentences) of why deleting this state would meaningfully reduce the search space.\nOnly return the JSON object. No additional text.\n"
+    }
+  ]
+}

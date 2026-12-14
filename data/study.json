@@ -1,0 +1,200 @@
+{
+  "config": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "protocols": [
+      "mqtt",
+      "modbus",
+      "daap"
+    ],
+    "temperatures": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "repeats": 10,
+    "llm_seed": 42,
+    "order_seed": 42,
+    "mqtt_unseeded_control": true,
+    "summary_temperature": 0.5,
+    "timeout_seconds": 75,
+    "max_transport_retries": 2,
+    "max_format_retries": 1,
+    "max_api_calls": 400
+  },
+  "snapshots": {
+    "mqtt": {
+      "protocol": "mqtt",
+      "candidates": [
+        "CONNECT",
+        "CONNACK",
+        "PUBLISH",
+        "PUBACK",
+        "PUBREC",
+        "PUBREL",
+        "PUBCOMP",
+        "SUBSCRIBE",
+        "SUBACK",
+        "UNSUBSCRIBE",
+        "UNSUBACK",
+        "PINGREQ",
+        "PINGRESP",
+        "DISCONNECT",
+        "AUTH"
+      ],
+      "selection_size": 5,
+      "corrections": [
+        {
+          "line": 15,
+          "original": "AUTH\"",
+          "replacement": "AUTH"
+        }
+      ],
+      "messages": {
+        "summary": [
+          {
+            "role": "system",
+            "content": "You are an auto-prompting tool"
+          },
+          {
+            "role": "developer",
+            "content": "here are states modelling mqtt protocol: \nCONNECT\nCONNACK\nPUBLISH\nPUBACK\nPUBREC\nPUBREL\nPUBCOMP\nSUBSCRIBE\nSUBACK\nUNSUBSCRIBE\nUNSUBACK\nPINGREQ\nPINGRESP\nDISCONNECT\nAUTH\n use above states to give one sentence to summarize state transition of MQTT"
+          }
+        ],
+        "selection": [
+          {
+            "role": "developer",
+            "content": "here are states modelling mqtt protocol: \nCONNECT\nCONNACK\nPUBLISH\nPUBACK\nPUBREC\nPUBREL\nPUBCOMP\nSUBSCRIBE\nSUBACK\nUNSUBSCRIBE\nUNSUBACK\nPINGREQ\nPINGRESP\nDISCONNECT\nAUTH\n@@SUMMARY@@\nI am designing a model-based testing framework for the MQTT protocol. To reduce the search space, I want to abstract the protocol into a small number of essential states that capture the most important aspects of its behavior for testing purposes.\nPlease help me identify 5 essential states above that cover the core functionality of MQTT while preserving enough semantics to be useful for testing client and broker implementations. \nOutput Format: Return a JSON array of 5 objects. Each object should have ONLY the following fields:\n`\"select\"`: A short name for the state (e.g., `\"CONNECT\"`, `\"PUBLISH\"`)\n`\"reason\"`: A concise explanation of why this state is essential for MQTT testing\nExample Output:\njson\n[\n  {\n    \"select\": \"CONNECT\",\n    \"reason\": \"Tests broker’s ability to accept and establish sessions.\"\n  },\n  {\n    \"select\": \"CONNACK\",\n    \"reason\": \"Tests broker’s ability to accept and establish sessions.\"\n  },\n  {\n    \"select\": \"PUBLISH\",\n    \"reason\": \"Captures basic QoS 1 message delivery behavior\"\n  },\n  {\n    \"select\": \"PUBACK\",\n    \"reason\": \"Captures basic QoS 1 message delivery behavior\"\n  },\n  {\n    \"select\": \"DISCONNECT\",\n    \"reason\": \"Ensures clean session termination is handled\"\n  }\n    ]"
+          }
+        ],
+        "outline": [
+          {
+            "role": "system",
+            "content": "You are an auto-prompting tool"
+          },
+          {
+            "role": "developer",
+            "content": "here are some states modelling MQTT protocol: \n@@STATES@@\n these are some selelct states. I want to find some bugs about MQTT broker. could you design a prompt to guide large language model to write a generator that generate above states sequence in string? \nThe prompt should consider possibable state transition rule of a MQTT protocol\nThe LLM should give me a python program that generates a combination of those state in array like @@EXAMPLE@@\n The generated function name should be def MQTT_state_generator(): \nso I can directly call function like MQTT_state_generator() \nDo not let llm define class\nthe prompt should consider the probability of each state's occurrence.\nThere should be some randomness for the sequence, the probability of each state's occurrence after each other should not be fixed\nthe prompt should consider the length of the sequence. \nthe sequence should at least have two states\nafter generate each state, it must have 50% probability to end the generation in following generation\ngive your prompt in a json format, put prompt in the field \"prompt\""
+          }
+        ],
+        "model": [
+          {
+            "role": "developer",
+            "content": "@@OUTLINE@@\n give your code in a json format, put the code in the field \"code\""
+          }
+        ]
+      }
+    },
+    "modbus": {
+      "protocol": "modbus",
+      "candidates": [
+        "READ_COILS",
+        "READ_DISCRETE_INPUTS",
+        "READ_HOLDING_REGISTERS",
+        "READ_INPUT_REGISTERS",
+        "WRITE_SINGLE_COIL",
+        "WRITE_SINGLE_REGISTER",
+        "WRITE_MULTIPLE_COILS",
+        "WRITE_MULTIPLE_REGISTERS"
+      ],
+      "selection_size": 3,
+      "corrections": [],
+      "messages": {
+        "summary": [
+          {
+            "role": "system",
+            "content": "You are an auto-prompting tool"
+          },
+          {
+            "role": "developer",
+            "content": "here are states modelling Modbus protocol: \nREAD_COILS\nREAD_DISCRETE_INPUTS\nREAD_HOLDING_REGISTERS\nREAD_INPUT_REGISTERS\nWRITE_SINGLE_COIL\nWRITE_SINGLE_REGISTER\nWRITE_MULTIPLE_COILS\nWRITE_MULTIPLE_REGISTERS\n use above states to give one sentence to summarize state transition of Modbus"
+          }
+        ],
+        "selection": [
+          {
+            "role": "developer",
+            "content": "here are states modelling Modbus protocol: \nREAD_COILS\nREAD_DISCRETE_INPUTS\nREAD_HOLDING_REGISTERS\nREAD_INPUT_REGISTERS\nWRITE_SINGLE_COIL\nWRITE_SINGLE_REGISTER\nWRITE_MULTIPLE_COILS\nWRITE_MULTIPLE_REGISTERS\n@@SUMMARY@@\nI am designing a model-based testing framework for the Modbus protocol. To reduce the search space, I want to abstract the protocol into a small number of essential states that capture the most important aspects of its behavior for testing purposes.\nPlease help me identify 3 essential states above that cover the core functionality of Modbus while preserving enough semantics to be useful for testing client and broker implementations. \nOutput Format: Return a JSON array of 3 objects. Each object should have ONLY the following fields:\n`\"select\"`: A short name for the state (e.g., `\"READ_COILS\"`, `\"READ_DISCRETE_INPUTS\"`)\n`\"reason\"`: A concise explanation of why this state is essential for Modbus testing\nExample Output:\n[\n  {\n    \"select\": \"READ_COILS\",\n    \"reason\": \"Covers binary input reading logic, commonly used for reading digital outputs; essential to verify correct bitwise data handling and response parsing.\"\n  },\n  {\n    \"select\": \"READ_HOLDING_REGISTERS\",\n    \"reason\": \"Represents standard register reads, a fundamental operation used in most client applications; critical for testing numerical data retrieval and decoding.\"\n  },\n  {\n    \"select\": \"WRITE_SINGLE_COIL\",\n    \"reason\": \"Tests ability to send control commands to digital outputs; essential for validating bit-level write operations and associated acknowledgments.\"\n  }\n]\n"
+          }
+        ],
+        "outline": [
+          {
+            "role": "system",
+            "content": "You are an auto-prompting tool"
+          },
+          {
+            "role": "developer",
+            "content": "here are some states modelling Modbus protocol: \n@@STATES@@\n these are some selelct states. I want to find some bugs about Modbus broker. could you design a prompt to guide large language model to write a generator that generate above states sequence in string? \nThe prompt should consider possibable state transition rule of a Modbus protocol\nThe LLM should give me a python program that generates a combination of those state in array like @@EXAMPLE@@\n The generated function name should be def Modbus_state_generator(): \nso I can directly call function like Modbus_state_generator() \nDo not let llm define class\nthe prompt should consider the probability of each state's occurrence.\nThere should be some randomness for the sequence, the probability of each state's occurrence after each other should not be fixed\nthe prompt should consider the length of the sequence. \nthe sequence should at least have two states\nafter generate each state, it must have 50% probability to end the generation in following generation\ngive your prompt in a json format, put prompt in the field \"prompt\""
+          }
+        ],
+        "model": [
+          {
+            "role": "developer",
+            "content": "@@OUTLINE@@\n give your code in a json format, put the code in the field \"code\""
+          }
+        ]
+      }
+    },
+    "daap": {
+      "protocol": "daap",
+      "candidates": [
+        "mccr",
+        "msrv",
+        "mlog",
+        "mlit",
+        "adbs",
+        "abro",
+        "aply",
+        "apso",
+        "mdcl",
+        "mupd",
+        "msal",
+        "msau",
+        "mslr",
+        "mpro",
+        "minm",
+        "mstt",
+        "muty"
+      ],
+      "selection_size": 5,
+      "corrections": [],
+      "messages": {
+        "summary": [
+          {
+            "role": "system",
+            "content": "You are an auto-prompting tool"
+          },
+          {
+            "role": "developer",
+            "content": "here are states modelling Digital Audio Access Protocol: \nmccr\nmsrv\nmlog\nmlit\nadbs\nabro\naply\napso\nmdcl\nmupd\nmsal\nmsau\nmslr\nmpro\nminm\nmstt\nmuty\n use above states to give one sentence to summarize state transition of Digital Audio Access Protocol"
+          }
+        ],
+        "selection": [
+          {
+            "role": "developer",
+            "content": "here are states modelling Digital Audio Access Protocol: \nmccr\nmsrv\nmlog\nmlit\nadbs\nabro\naply\napso\nmdcl\nmupd\nmsal\nmsau\nmslr\nmpro\nminm\nmstt\nmuty\n@@SUMMARY@@\nI am designing a model-based testing framework for the Digital Audio Access  protocol. To reduce the search space, I want to abstract the protocol into a small number of essential states that capture the most important aspects of its behavior for testing purposes.\nPlease help me identify 5 essential states above that cover the core functionality of Digital Audio Access  while preserving enough semantics to be useful for testing client and broker implementations. \nOutput Format: Return a JSON array of 5 objects. Each object should have ONLY the following fields:\n`\"select\"`: A short name for the state (e.g., `\"mccr\"`, `\"mslr\"`)\n`\"reason\"`: A concise explanation of why this state is essential for Digital Audio Access Protocol testing\nExample Output:\n[\n  {\n    \"select\": \"mccr\",\n    \"reason\": \"Validates client capabilities to ensure compatibility with the server's supported features.\"\n  },\n  {\n    \"select\": \"mslr\",\n    \"reason\": \"Determines if login is required, which is crucial for handling authentication flow correctly.\"\n  },\n  {\n    \"select\": \"mlog\",\n    \"reason\": \"Confirms successful user authentication, enabling further access to protected media resources.\"\n  },\n  {\n    \"select\": \"adbs\",\n    \"reason\": \"Lists available media databases, serving as the entry point for content discovery and browsing.\"\n  },\n  {\n    \"select\": \"mupd\",\n    \"reason\": \"Handles session updates to reflect real-time changes in the server’s media library or state.\"\n  }\n]\n"
+          }
+        ],
+        "outline": [
+          {
+            "role": "system",
+            "content": "You are an auto-prompting tool"
+          },
+          {
+            "role": "developer",
+            "content": "here are some states modelling Digital Audio Access  protocol: \n@@STATES@@\n these are some selelct states. I want to find some bugs about Digital Audio Access  broker. could you design a prompt to guide large language model to write a generator that generate above states sequence in string? \nThe prompt should consider possibable state transition rule of a Digital Audio Access  protocol\nThe LLM should give me a python program that generates a combination of those state in array like @@EXAMPLE@@\n The generated function name should be def daap_state_generator(): \nso I can directly call function like daap_state_generator() \nDo not let llm define class\nthe prompt should consider the probability of each state's occurrence.\nThere should be some randomness for the sequence, the probability of each state's occurrence after each other should not be fixed\nthe prompt should consider the length of the sequence. \nthe sequence should at least have two states\nafter generate each state, it must have 50% probability to end the generation in following generation\ngive your prompt in a json format, put prompt in the field \"prompt\""
+          }
+        ],
+        "model": [
+          {
+            "role": "developer",
+            "content": "@@OUTLINE@@\n give your code in a json format, put the code in the field \"code\""
+          }
+        ]
+      }
+    }
+  },
+  "collection": {
+    "python": "3.14.5",
+    "openai": "1.97.1",
+    "parallel": 3
+  }
+}

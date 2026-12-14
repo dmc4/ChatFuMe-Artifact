@@ -1,0 +1,221 @@
+[
+  {
+    "version": 1,
+    "selected": [
+      "CONNECT",
+      "CONNACK",
+      "PUBLISH",
+      "SUBSCRIBE",
+      "DISCONNECT"
+    ],
+    "score": 8,
+    "graph": {
+      "states": [
+        "CONNACK",
+        "CONNECT",
+        "DISCONNECT",
+        "PUBLISH",
+        "SUBSCRIBE"
+      ],
+      "initial": [
+        "CONNECT"
+      ],
+      "edges": [
+        [
+          "CONNACK",
+          "PUBLISH"
+        ],
+        [
+          "CONNACK",
+          "SUBSCRIBE"
+        ],
+        [
+          "CONNECT",
+          "CONNACK"
+        ],
+        [
+          "CONNECT",
+          "DISCONNECT"
+        ],
+        [
+          "PUBLISH",
+          "DISCONNECT"
+        ],
+        [
+          "PUBLISH",
+          "SUBSCRIBE"
+        ],
+        [
+          "SUBSCRIBE",
+          "DISCONNECT"
+        ],
+        [
+          "SUBSCRIBE",
+          "PUBLISH"
+        ]
+      ],
+      "method": "state_equality_branches",
+      "signature": "03edad98abc87399f1dcd671fa5ec9e695e2a2cc144ee952e8973aec5e115b37",
+      "unreachable": [],
+      "status": "extracted",
+      "outside_selection": [],
+      "missing_from_graph": []
+    }
+  },
+  {
+    "version": 2,
+    "selected": [
+      "CONNECT",
+      "CONNACK",
+      "PUBLISH",
+      "SUBSCRIBE",
+      "DISCONNECT",
+      "SUBACK"
+    ],
+    "score": 8,
+    "graph": {
+      "states": [
+        "CONNACK",
+        "CONNECT",
+        "DISCONNECT",
+        "PUBLISH",
+        "SUBACK",
+        "SUBSCRIBE"
+      ],
+      "initial": [
+        "CONNECT"
+      ],
+      "edges": [
+        [
+          "CONNACK",
+          "DISCONNECT"
+        ],
+        [
+          "CONNACK",
+          "PUBLISH"
+        ],
+        [
+          "CONNACK",
+          "SUBSCRIBE"
+        ],
+        [
+          "CONNECT",
+          "CONNACK"
+        ],
+        [
+          "CONNECT",
+          "DISCONNECT"
+        ],
+        [
+          "PUBLISH",
+          "DISCONNECT"
+        ],
+        [
+          "PUBLISH",
+          "SUBACK"
+        ],
+        [
+          "SUBACK",
+          "DISCONNECT"
+        ],
+        [
+          "SUBACK",
+          "PUBLISH"
+        ],
+        [
+          "SUBACK",
+          "SUBSCRIBE"
+        ],
+        [
+          "SUBSCRIBE",
+          "DISCONNECT"
+        ],
+        [
+          "SUBSCRIBE",
+          "PUBLISH"
+        ]
+      ],
+      "method": "literal_transition_table",
+      "signature": "d895072a966d14ad5303e58f8a19b8e13dd13229aea0188e5705cbbf1bccc1f1",
+      "unreachable": [],
+      "status": "extracted",
+      "outside_selection": [],
+      "missing_from_graph": []
+    }
+  },
+  {
+    "version": 3,
+    "selected": [
+      "CONNECT",
+      "CONNACK",
+      "PUBLISH",
+      "SUBSCRIBE",
+      "DISCONNECT",
+      "SUBACK",
+      "PUBACK"
+    ],
+    "score": 6,
+    "graph": {
+      "states": [
+        "CONNACK",
+        "CONNECT",
+        "DISCONNECT",
+        "PUBACK",
+        "PUBLISH",
+        "SUBACK",
+        "SUBSCRIBE"
+      ],
+      "initial": [
+        "CONNECT"
+      ],
+      "edges": [
+        [
+          "CONNACK",
+          "DISCONNECT"
+        ],
+        [
+          "CONNACK",
+          "PUBLISH"
+        ],
+        [
+          "CONNECT",
+          "CONNACK"
+        ],
+        [
+          "PUBACK",
+          "DISCONNECT"
+        ],
+        [
+          "PUBACK",
+          "PUBLISH"
+        ],
+        [
+          "PUBLISH",
+          "PUBACK"
+        ],
+        [
+          "PUBLISH",
+          "SUBSCRIBE"
+        ],
+        [
+          "SUBACK",
+          "DISCONNECT"
+        ],
+        [
+          "SUBACK",
+          "PUBLISH"
+        ],
+        [
+          "SUBSCRIBE",
+          "SUBACK"
+        ]
+      ],
+      "method": "state_equality_branches",
+      "signature": "6836579c9bd00ce06ece0e196ce468aeb9b8241425737ec9aecb82815cd3bbf7",
+      "unreachable": [],
+      "status": "extracted",
+      "outside_selection": [],
+      "missing_from_graph": []
+    }
+  }
+]

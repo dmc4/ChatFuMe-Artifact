@@ -1,0 +1,127 @@
+{
+  "natural": {
+    "mqtt": {
+      "responses": 40,
+      "occurrences": 200,
+      "distinct": 7,
+      "label_counts": {
+        "CONNECT": 40,
+        "PUBLISH": 40,
+        "SUBSCRIBE": 40,
+        "PUBACK": 20,
+        "DISCONNECT": 40,
+        "CONNACK": 18,
+        "PINGREQ": 2
+      },
+      "by_seed": {
+        "fixed": 150,
+        "seed_omitted": 50
+      },
+      "unsupported_occurrences": 0,
+      "replayed_accepts": {
+        "original": 40,
+        "same_rule_frozen_list": 40,
+        "variance_parser": 40
+      }
+    },
+    "modbus": {
+      "responses": 30,
+      "occurrences": 90,
+      "distinct": 4,
+      "label_counts": {
+        "READ_COILS": 30,
+        "READ_HOLDING_REGISTERS": 30,
+        "WRITE_MULTIPLE_REGISTERS": 28,
+        "WRITE_SINGLE_REGISTER": 2
+      },
+      "by_seed": {
+        "fixed": 90
+      },
+      "unsupported_occurrences": 0,
+      "replayed_accepts": {
+        "original": 30,
+        "same_rule_frozen_list": 30,
+        "variance_parser": 30
+      }
+    },
+    "daap": {
+      "responses": 30,
+      "occurrences": 150,
+      "distinct": 6,
+      "label_counts": {
+        "mccr": 30,
+        "mlog": 30,
+        "mlit": 30,
+        "abro": 30,
+        "mupd": 19,
+        "adbs": 11
+      },
+      "by_seed": {
+        "fixed": 150
+      },
+      "unsupported_occurrences": 0,
+      "replayed_accepts": {
+        "original": 30,
+        "same_rule_frozen_list": 30,
+        "variance_parser": 30
+      }
+    }
+  },
+  "counts": {
+    "original": {
+      "valid": {
+        "accepted": 39,
+        "total": 40,
+        "unexpected": [
+          "mqtt/AUTH"
+        ]
+      },
+      "foreign": {
+        "accepted": 0,
+        "total": 80,
+        "unexpected": []
+      },
+      "trailing_quote": {
+        "accepted": 1,
+        "total": 40,
+        "unexpected": [
+          "mqtt/AUTH\""
+        ]
+      }
+    },
+    "same_rule_frozen_list": {
+      "valid": {
+        "accepted": 40,
+        "total": 40,
+        "unexpected": []
+      },
+      "foreign": {
+        "accepted": 0,
+        "total": 80,
+        "unexpected": []
+      },
+      "trailing_quote": {
+        "accepted": 0,
+        "total": 40,
+        "unexpected": []
+      }
+    },
+    "variance_parser": {
+      "valid": {
+        "accepted": 40,
+        "total": 40,
+        "unexpected": []
+      },
+      "foreign": {
+        "accepted": 0,
+        "total": 80,
+        "unexpected": []
+      },
+      "trailing_quote": {
+        "accepted": 0,
+        "total": 40,
+        "unexpected": []
+      }
+    }
+  }
+}

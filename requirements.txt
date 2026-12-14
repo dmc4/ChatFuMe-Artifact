@@ -1,0 +1,2 @@
+# Optional. Only needed for reproduce.py --intervals.
+numpy==2.5.5

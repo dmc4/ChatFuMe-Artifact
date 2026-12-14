@@ -1,0 +1,99 @@
+{
+  "mqtt_type": {
+    "1": "CONNECT",
+    "2": "CONNACK",
+    "3": "PUBLISH",
+    "4": "PUBACK",
+    "5": "PUBREC",
+    "6": "PUBREL",
+    "7": "PUBCOMP",
+    "8": "SUBSCRIBE",
+    "9": "SUBACK",
+    "10": "UNSUBSCRIBE",
+    "11": "UNSUBACK",
+    "12": "PINGREQ",
+    "13": "PINGRESP",
+    "14": "DISCONNECT",
+    "15": "AUTH"
+  },
+  "modbus_function": {
+    "1": "READ_COILS",
+    "2": "READ_DISCRETE_INPUTS",
+    "3": "READ_HOLDING_REGISTERS",
+    "4": "READ_INPUT_REGISTERS",
+    "5": "WRITE_SINGLE_COIL",
+    "6": "WRITE_SINGLE_REGISTER",
+    "15": "WRITE_MULTIPLE_COILS",
+    "16": "WRITE_MULTIPLE_REGISTERS"
+  },
+  "owntone_fields": {
+    "mccr": {
+      "field": "dmap.contentcodesresponse",
+      "line": 237
+    },
+    "msrv": {
+      "field": "dmap.serverinforesponse",
+      "line": 268
+    },
+    "mlog": {
+      "field": "dmap.loginresponse",
+      "line": 252
+    },
+    "mlit": {
+      "field": "dmap.listingitem",
+      "line": 251
+    },
+    "adbs": {
+      "field": "daap.databasesongs",
+      "line": 154
+    },
+    "abro": {
+      "field": "daap.databasebrowse",
+      "line": 153
+    },
+    "aply": {
+      "field": "daap.databaseplaylists",
+      "line": 177
+    },
+    "apso": {
+      "field": "daap.playlistsongs",
+      "line": 181
+    },
+    "mdcl": {
+      "field": "dmap.dictionary",
+      "line": 244
+    },
+    "mupd": {
+      "field": "dmap.updateresponse",
+      "line": 275
+    },
+    "msal": {
+      "field": "dmap.supportsautologout",
+      "line": 257
+    },
+    "msau": {
+      "field": "dmap.authenticationmethod",
+      "line": 259
+    },
+    "mslr": {
+      "field": "dmap.loginrequired",
+      "line": 264
+    },
+    "mpro": {
+      "field": "dmap.protocolversion",
+      "line": 255
+    },
+    "minm": {
+      "field": "dmap.itemname",
+      "line": 248
+    },
+    "mstt": {
+      "field": "dmap.status",
+      "line": 271
+    },
+    "muty": {
+      "field": "dmap.updatetype",
+      "line": 277
+    }
+  }
+}
